@@ -1,0 +1,19 @@
+# Local data, operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+DeepBlue-Sonar-Save-*.json
+node_modules/
+__pycache__/
+design-preview/
+release-review/
+deepblue-sonar-staging.html
+DEEPBLUE_*HANDOFF*.md
+DEEPBLUE_RELEASE_CHECKLIST.md
