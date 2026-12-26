@@ -2,7 +2,7 @@
 
 # DeepBlue Sonar | Boom Beach Sonar Ops · Advanced Probability & Strategy
 
-**[Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[简体中文](README.md)　·　[Offline download](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[The math](mathematics/README_EN.md)　·　[Feedback and contributions](CONTRIBUTING.md)
+**[Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[简体中文](README.md)　·　[Offline download](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[Worked example in Chinese](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[The math](mathematics/README_EN.md)　·　[Feedback and contributions](CONTRIBUTING.md)
 
 **v0.1.0-beta.1**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
 

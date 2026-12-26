@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海岛奇兵声呐行动怎么选点？普通弹与红弹使用指南｜深蓝推演</title>
+<meta name="description" content="用第 3 号海域的 A2 命中实例，看懂命中率与当发击沉率，学会用深蓝推演记录普通弹、批量录入红弹和备份存档。附手机网页版入口。">
+<link rel="canonical" href="https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html">
+<meta name="theme-color" content="#073c51">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; color:#14384c; background:#f3f9fa; font:1rem/1.75 system-ui,sans-serif }
+  main,header div,footer { max-width:43rem; padding:0 1.25rem; margin:auto }
+  header { background:linear-gradient(118deg,#062f49,#026464); color:white; padding:2rem 0 }
+  header b { color:#a6efde; letter-spacing:.06em; font-size:.9rem }
+  h1,h2 { line-height:1.35; text-wrap:balance }
+  h1 { font-size:clamp(1.6rem,5vw,2.25rem); margin:.65rem 0 }
+  h2 { font-size:1.26rem; margin:2rem 0 .75rem }
+  a { color:#07597a; text-underline-offset:.2em }
+  .start { display:inline-block; padding:.6rem 1rem; border-radius:.6rem; font-weight:700;
+    background:#ffda7b; color:#14384c; text-decoration:none }
+  ol { padding-left:1.35rem }
+  li + li { margin-top:.55rem }
+  figure { margin:1.25rem 0; padding:1rem; border:1px solid #c8dfe4; border-radius:.9rem; background:white }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; text-align:left }
+  td,th { padding:.6rem .25rem }
+  thead { font-size:.88rem }
+  tr { border-bottom:1px solid #dfedee }
+  td { background:linear-gradient(#afe4dc,#afe4dc) 0 88% / var(--rate) 4px no-repeat }
+  td strong { color:#02645d }
+  figcaption,footer { font-size:.89rem; color:#456577 }
+  figcaption { margin-top:.65rem }
+  footer { padding-block:2rem }
+</style>
+</head>
+<body>
+<header><div>
+  <b>深蓝推演 · DeepBlue Sonar</b>
+  <h1>海岛奇兵声呐行动怎么选点？</h1>
+  <p>刚打中一艘潜艇，还没沉。下一枚该沿着哪一边追？先看你还剩几枚普通弹。</p>
+  <a class="start" href="./">打开深蓝推演 →</a>
+</div></header>
+<main>
+  <h2>手机上怎么记录第一发？</h2>
+  <p>深蓝推演是《海岛奇兵》声呐行动（也写作“声纳行动”，英文为 Boom Beach Sonar Ops）的非官方选点助手。手机浏览器打开就能用，无需登录或安装。你在游戏里投弹，助手只根据你填入的结果计算。</p>
+  <ol>
+    <li>选海域，填入普通弹和红弹余量。点棋盘左侧的潜艇清单，核对数量和艇长。</li>
+    <li>金黄色格子是推荐落点。最上方是 A1，沿右斜边向下是 A2、A3，沿左斜边向下是 B1、C1。</li>
+    <li>投完后切回网页，点「打空」「命中未沉」或「击沉」。如果投了别处，先点实际落点。网页会更新下一发的建议。</li>
+  </ol>
+  <h2>只剩一枚普通弹，为什么换落点？</h2>
+  <p>以第 3 号海域默认配置为例。开局有 3 枚普通弹，第一发投在 A2，结果是「命中未沉」。在模型的 1,956 种合法布局里，还有 625 种符合这条线索。</p>
+  <figure>
+    <table aria-label="同一盘面下 A3 与 A1 的单发概率">
+      <thead><tr><th scope="col">落点</th><th scope="col">命中</th><th scope="col">当发击沉</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A3</th><td style="--rate:51.2%"><strong>51.2%</strong></td><td style="--rate:19.5%">19.5%</td></tr>
+        <tr><th scope="row">A1</th><td style="--rate:46.2%">46.2%</td><td style="--rate:27.8%"><strong>27.8%</strong></td></tr>
+      </tbody>
+    </table>
+    <figcaption>击沉也算命中，两个百分比不能相加。<a href="https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/main/mathematics/README.md">查看布局计数与示例盘</a></figcaption>
+  </figure>
+  <p><strong>还剩两枚时，推荐 A3。</strong>625 种布局中有 320 种在这里能打中。即使没沉，你还有一发可以追。</p>
+  <p><strong>同一盘面只剩一枚时，推荐 A1。</strong>这时优先考虑能否当场击沉。A1 有 174 种布局可以击沉，A3 有 122 种，相差 8.32 个百分点。</p>
+  <p>这组数字假设潜艇位置固定、各合法布局等可能，不同潜艇不能贴边或贴角。前 4 个海域的默认配置用完整枚举计算。大盘概率是估算值，样本不足时可能不显示。推荐只描述这一发的机会。</p>
+  <h2>红弹散落多格，怎么扣弹？</h2>
+  <p>选择「红弹批量录入」，按游戏实际显示逐格标记，整批确认只扣一枚红弹。当前版本只记录红弹结果，不预测散落位置。</p>
+  <h2>换手机后怎么接着用？</h2>
+  <p>在原浏览器打开「存档管理」，先导出 JSON 备份。再用新设备打开网页版，导入文件、核对预览并确认。进度保存在本机，换浏览器或网址不会自动同步。</p>
+  <a class="start" href="./">回到棋盘，推演下一发 →</a>
+</main>
+<footer>郝东春 · <a href="https://github.com/lichenglicheng0057-dotcom/deepblue-sonar">GitHub 项目</a> · <a href="https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases">离线下载</a>
+  <p>本工具由玩家制作，未获 Supercell 认可。<a href="https://supercell.com/en/fan-content-policy/cn/">Supercell 玩家内容条款</a></p>
+</footer>
+</body>
+</html>

@@ -2,15 +2,15 @@
 
 # 深蓝推演｜海岛奇兵声呐行动 · 数学概率与策略的极致推演
 
-**[立即在线使用](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[English](README_EN.md)　·　[离线下载](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[数学原理](mathematics/README.md)　·　[反馈与贡献](CONTRIBUTING.md)
+**[立即在线使用](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[English](README_EN.md)　·　[离线下载](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[新手图解](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[数学原理](mathematics/README.md)　·　[反馈与贡献](CONTRIBUTING.md)
 
 **v0.1.0-beta.1**　免费使用　·　十种语言　·　手机与电脑　·　无需登录
 
-在《海岛奇兵》声呐行动中，投空一发也能排除潜艇的位置。深蓝推演根据你手动记录的结果，推荐下一枚普通弹的落点，分别告诉你这发**命中**和**立即击沉**的机会。你可以随时改选，投弹操作始终由你在游戏内完成。
+在《海岛奇兵》声呐行动（Boom Beach Sonar Ops）中，投空一发也能排除潜艇的位置。深蓝推演（DeepBlue Sonar）根据你手动记录的结果，推荐下一枚普通弹的落点，分别告诉你这发**命中**和**立即击沉**的机会。你可以随时改选，投弹操作始终由你在游戏内完成。
 
 这是非官方玩家工具，未获 Supercell 认可。详见 [Supercell 玩家内容条款](https://supercell.com/en/fan-content-policy/cn/)。
 
-## 开始使用
+## 海岛奇兵声呐行动怎么选点？
 
 用手机或电脑浏览器[打开深蓝推演](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)，无需安装。想离线使用，可以下载单文件网页，也可以打开源码包中的 [docs/index.html](docs/index.html)。首次打开会匹配浏览器语言，右上角可以切换。未匹配时使用英语。
 
