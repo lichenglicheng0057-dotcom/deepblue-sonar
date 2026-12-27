@@ -1,0 +1,44 @@
+name: Publish DeepBlue Sonar v0.1.0-beta.3
+on:
+  push:
+    branches: [release/v0.1.0-beta.3]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'lichenglicheng0057-dotcom/deepblue-sonar' && github.ref == 'refs/heads/release/v0.1.0-beta.3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: lichenglicheng0057-dotcom/deepblue-sonar
+      RELEASE_COMMIT: 5bb61c3b10fb26e3b0ed0541a60302c5c05ba278
+      RELEASE_TAG: v0.1.0-beta.3
+      ASSET: DeepBlue-Sonar-v0.1.0-beta.3.html
+    steps:
+      - name: Verify the published HTML and create the prerelease
+        shell: bash
+        run: |
+          gh api "repos/$GH_REPO/contents/docs/index.html?ref=$RELEASE_COMMIT" \
+            -H 'Accept: application/vnd.github.raw+json' > "$ASSET"
+          echo "8693cb707162cb005411de660849223a396316bea53402d57ccf45802b3d8aa1  $ASSET" | sha256sum --check -
+          cat > notes.md <<'END_NOTES'
+          **[立即在线使用 · Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　**[下载离线版 · Download HTML](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.3/DeepBlue-Sonar-v0.1.0-beta.3.html)**
+
+          普通弹开局现在按完整舰队的合法布局精确计数。第 5 号海域的首发推荐从 D4 改为 A4，模型算出的命中率从 20.37% 提高到 32.42%。记录投弹结果或调整艇数后，程序会重新推荐一格。组合过多时用加权抽样估算。只剩一枚普通弹时，优先考虑当发击沉。
+
+          **离线升级**　先在旧版「存档管理」中导出 JSON。下载 `DeepBlue-Sonar-v0.1.0-beta.3.html`，用浏览器打开。若旧进度没有自动显示，请导入备份并核对预览。
+
+          Default openings now use exact counts of legal fleet layouts. In zone 5, the first recommendation moves from D4 to A4, raising the model’s hit probability from 20.37% to 32.42%. The app recalculates a single recommendation after each result or fleet change. It uses weighted sampling when too many layouts remain and prioritizes an immediate sink on the last standard bomb.
+
+          **Offline upgrade**　Export a JSON backup from **Manage saves** before switching files. Open the downloaded HTML in a browser. If your progress is missing, import the backup and check the preview.
+
+          [更新记录 · Changelog](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/v0.1.0-beta.3/CHANGELOG.md) · [数学原理 · The math](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/v0.1.0-beta.3/mathematics/README.md) · [反馈 · Issues](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/issues) · [贡献者 · Credits](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/v0.1.0-beta.3/CONTRIBUTORS.md)
+
+          非官方玩家工具，未获 Supercell 认可。Unofficial fan tool. Not endorsed by Supercell.
+
+          SHA-256 `8693cb707162cb005411de660849223a396316bea53402d57ccf45802b3d8aa1`
+          END_NOTES
+          gh release create "$RELEASE_TAG" "$ASSET" \
+            --repo "$GH_REPO" --target "$RELEASE_COMMIT" --prerelease \
+            --title '深蓝推演 v0.1.0-beta.3 · 海岛奇兵声呐行动' --notes-file notes.md
