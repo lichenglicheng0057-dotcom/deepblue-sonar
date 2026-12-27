@@ -4,7 +4,7 @@
 
 **[立即在线使用](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[English](README_EN.md)　·　[离线下载](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[新手图解](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[数学原理](mathematics/README.md)　·　[反馈与贡献](CONTRIBUTING.md)
 
-**v0.1.0-beta.1**　免费使用　·　十种语言　·　手机与电脑　·　无需登录
+**v0.1.0-beta.2**　免费使用　·　十种语言　·　手机与电脑　·　无需登录
 
 在《海岛奇兵》声呐行动（Boom Beach Sonar Ops）中，投空一发也能排除潜艇的位置。深蓝推演（DeepBlue Sonar）根据你手动记录的结果，推荐下一枚普通弹的落点，分别告诉你这发**命中**和**立即击沉**的机会。你可以随时改选，投弹操作始终由你在游戏内完成。
 
@@ -53,7 +53,7 @@
 
 ## 作者与贡献榜
 
-**郝东春**　·　[反馈 Bug 或异常计算](mailto:2088367731@qq.com)　·　[更新记录](CHANGELOG.md)
+**[郝东春](https://github.com/lichenglicheng0057-dotcom)**　·　[反馈 Bug 或异常计算](mailto:2088367731@qq.com)　·　[更新记录](CHANGELOG.md)
 
 欢迎通过仓库 Issues 提交可复现案例，或[参与改进](CONTRIBUTING.md)。目前尚无已采纳的外部贡献。今后按首次采纳时间列出署名、内容与版本，详见[贡献名单](CONTRIBUTORS.md)。
 

@@ -1,5 +1,15 @@
 # 更新记录 · Changelog
 
+## v0.1.0-beta.2 · 2026-12-27 · 页头署名 / Author credit
+
+- 网页版和离线版都在「深蓝推演」标题下显示「© 郝东春」。联网时点击署名，可在新标签页打开[作者的 GitHub 主页](https://github.com/lichenglicheng0057-dotcom)。使用说明底部保留项目链接、版本号和反馈邮箱。
+- 沿用版本 2 存档。升级离线版前，请在旧文件中导出 JSON 备份。打开新文件后，若进度没有自动显示，请在「存档管理」中导入并核对。
+- 适用范围沿用首版。大盘概率为估算值，红弹只记录结果，14–50 号海域沿用第 13 号预设。
+
+- The web app and standalone HTML now display “© 郝东春” below the title. Tap the name while online to open the [author’s GitHub profile](https://github.com/lichenglicheng0057-dotcom) in a new tab. The help section includes the repository link, version and feedback address.
+- This release supports format 2 saves. Export a JSON backup before switching offline files. If your progress is missing in the new file, import the backup under **Manage saves** and check the preview.
+- Large-board probabilities are estimates. Red bombs support result entry only. Zones 14–50 use the zone 13 preset.
+
 ## v0.1.0-beta.1 · 2026-12-26 · 首轮公开测试版 / Public beta
 
 **首次试用**　选择海域，填写余弹，根据实机投弹结果更新棋盘。推荐区会同时给出命中和当发击沉概率。普通弹只剩一枚时优先比较击沉得分。

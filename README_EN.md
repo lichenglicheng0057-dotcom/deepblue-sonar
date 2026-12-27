@@ -4,7 +4,7 @@
 
 **[Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[简体中文](README.md)　·　[Offline download](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[Worked example in Chinese](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[The math](mathematics/README_EN.md)　·　[Feedback and contributions](CONTRIBUTING.md)
 
-**v0.1.0-beta.1**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
+**v0.1.0-beta.2**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
 
 Even a miss tells you where a submarine cannot be. Enter the results you see in Boom Beach Sonar Ops, and DeepBlue Sonar will suggest where to drop your next standard bomb. You’ll see two percentages for that cell, one for **hitting a sub** and one for **sinking it with this shot**. A sink also counts as a hit, so don’t add the two.
 
@@ -61,7 +61,7 @@ The app runs calculations and stores your progress in your browser, with no thir
 
 ## Author and contributors
 
-**郝东春**　·　[Email a bug report](mailto:2088367731@qq.com)　·　[Release notes](CHANGELOG.md)
+**[郝东春](https://github.com/lichenglicheng0057-dotcom)**　·　[Email a bug report](mailto:2088367731@qq.com)　·　[Release notes](CHANGELOG.md)
 
 To report a problem by email or in GitHub Issues, include the version, zone, steps to reproduce it and what you expected to see. Please keep full save files out of public reports.
 
