@@ -6,9 +6,17 @@
 
 **v0.1.0-beta.4**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
 
-Even a miss tells you where a submarine cannot be. Enter the results you see in Boom Beach Sonar Ops, and DeepBlue Sonar will suggest where to drop your next standard bomb. You’ll see two percentages for that cell, one for **hitting a sub** and one for **sinking it with this shot**. A sink also counts as a hit, so don’t add the two.
+**You’ve just hit a sub and have one standard bomb left. Would you pick the cell with the best chance of a hit?**
 
-You choose where to fire and take every shot in the game. The assistant works from your entries. It has no access to your game account.
+In zone 3 of Boom Beach Sonar Ops, start with the default fleet and mark A2 as **Hit, not sunk**. The model gives A3 a **51.2%** chance of a hit and A1 just **46.2%**. For your last bomb, DeepBlue Sonar picks **A1**. Of the 625 layouts that fit your result, a shot at A1 sinks a sub in **174**. A shot at A3 does so in **122**.
+
+- **All you need is a phone.** Open the page in your browser. There’s no download, sign-in or emulator setup. Stay online and switch back to the page to record each result.
+- **One target at a time.** Pick your zone, enter your remaining bombs and look for the gold cell. Take the shot in the game, then tap the result to see where to aim next. If you chose a different spot, tap that cell first.
+- **Every result counts.** The app uses your entries to narrow down the possible fleet layouts. It counts them exactly when feasible and uses weighted sampling for larger searches. On your last standard bomb, it prioritizes the chance of sinking a sub.
+
+To see how different strategies spend a limited supply of bombs, I ran **41,074 simulated games** during development. The strategies dropped **423,695 standard bombs** in those trials.
+
+**[Open DeepBlue Sonar and try the last-bomb decision yourself](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**
 
 This unofficial fan tool is not endorsed by Supercell. See the [Supercell Fan Content Policy](https://supercell.com/en/fan-content-policy/).
 
