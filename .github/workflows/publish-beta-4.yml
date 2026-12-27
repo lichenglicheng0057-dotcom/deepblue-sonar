@@ -1,0 +1,44 @@
+name: Publish DeepBlue Sonar v0.1.0-beta.4
+on:
+  push:
+    branches: [release/v0.1.0-beta.4]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'lichenglicheng0057-dotcom/deepblue-sonar' && github.ref == 'refs/heads/release/v0.1.0-beta.4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: lichenglicheng0057-dotcom/deepblue-sonar
+      RELEASE_COMMIT: fbb3db753ea6f7b444d0949f39943a66ccf48537
+      RELEASE_TAG: v0.1.0-beta.4
+      ASSET: DeepBlue-Sonar-v0.1.0-beta.4.html
+    steps:
+      - name: Verify the published HTML and create the prerelease
+        shell: bash
+        run: |
+          gh api "repos/$GH_REPO/contents/docs/index.html?ref=$RELEASE_COMMIT" \
+            -H 'Accept: application/vnd.github.raw+json' > "$ASSET"
+          echo "9b67ef237cd451c419c0c22749d8bcc350a76ab9bca4e00fb8740f233f1808e6  $ASSET" | sha256sum --check -
+          cat > notes.md <<'END_NOTES'
+          **[立即在线使用 · Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　**[下载离线版 · Download HTML](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.4/DeepBlue-Sonar-v0.1.0-beta.4.html)**
+
+          隔了几发才发现记错了？切到「普通弹」，点已记录的格子，选择「打空」「命中未沉」「击沉」或「清除标记」。更正后会重新推演，余弹不变。点「撤销上一步」可恢复原记录。若与其他记录冲突，网页会保留原标记并提示核对。
+
+          **离线升级**　先在旧版「存档管理」中导出 JSON。下载 `DeepBlue-Sonar-v0.1.0-beta.4.html`，用浏览器打开。若旧进度没有自动显示，请导入备份并核对预览。
+
+          Need to fix an earlier result? Switch to standard bomb mode, tap the marked cell and choose **Miss**, **Hit, not sunk**, **Sunk** or **Clear mark**. The app recalculates the recommendation and keeps your bomb counts. Tap **Undo** to restore the previous record. If the edit conflicts with other entries, the app keeps the original mark and asks you to check it.
+
+          **Offline upgrade**　Export a JSON backup from **Manage saves** before switching files. Open the downloaded HTML in a browser. If your progress is missing, import the backup and check the preview.
+
+          [更新记录 · Changelog](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/v0.1.0-beta.4/CHANGELOG.md) · [新手图解 · Guide in Chinese](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html) · [反馈 · Issues](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/issues) · [贡献者 · Credits](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/v0.1.0-beta.4/CONTRIBUTORS.md)
+
+          非官方玩家工具，未获 Supercell 认可。Unofficial fan tool. Not endorsed by Supercell.
+
+          SHA-256 `9b67ef237cd451c419c0c22749d8bcc350a76ab9bca4e00fb8740f233f1808e6`
+          END_NOTES
+          gh release create "$RELEASE_TAG" "$ASSET" \
+            --repo "$GH_REPO" --target "$RELEASE_COMMIT" --prerelease \
+            --title '深蓝推演 v0.1.0-beta.4 · 海岛奇兵声呐行动' --notes-file notes.md
