@@ -88,6 +88,16 @@
   .header { margin-bottom: 7px; gap: 6px; }
   .brand { display: flex; align-items: center; gap: 7px; min-width: 0; }
   .brand h1 { font-size: clamp(1.05rem, 5.1vw, 1.5rem); letter-spacing: 0; }
+  .brand-text { min-width: 0; }
+  .brand-text h1 { line-height: 1.15; }
+  .byline {
+    display: inline-flex; align-items: center; gap: .35em; min-height: 26px;
+    color: #37617b; font-size: .82rem; font-weight: 600; line-height: 1.3;
+    letter-spacing: .06em; text-decoration: none;
+  }
+  .byline span { text-decoration: underline; text-underline-offset: 3px; }
+  .byline:hover { color: var(--navy); }
+  .byline:focus-visible { outline: 3px solid #0678c1; outline-offset: 2px; border-radius: 4px; }
   .preferences { display: grid; justify-items: end; gap: 2px; }
   .language-control {
     display: flex; align-items: center; gap: 4px; padding: 0 5px 0 7px;
@@ -346,7 +356,15 @@
     <p>深蓝推演（DeepBlue Sonar）需要启用 JavaScript 才能计算推荐落点。你也可以先看<a href="https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html">声呐行动使用指南</a>。</p>
   </noscript>
   <header class="header">
-    <div class="brand"><img id="brand-logo" class="brand-logo" width="30" height="30" alt=""><h1 data-i18n="brand">深蓝推演</h1></div>
+    <div class="brand">
+      <img id="brand-logo" class="brand-logo" width="30" height="30" alt="">
+      <div class="brand-text">
+        <h1 data-i18n="brand">深蓝推演</h1>
+        <a class="byline" href="https://github.com/lichenglicheng0057-dotcom" target="_blank"
+           rel="noopener noreferrer" title="GitHub · @lichenglicheng0057-dotcom"
+           aria-label="郝东春 · GitHub" lang="zh-CN">© <span>郝东春</span></a>
+      </div>
+    </div>
     <div class="preferences">
       <label class="language-control">
         <span class="globe" aria-hidden="true">🌐</span>
