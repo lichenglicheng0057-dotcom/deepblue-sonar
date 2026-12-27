@@ -46,7 +46,7 @@
   },
   "isAccessibleForFree": true,
   "license": "https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/main/LICENSE",
-  "softwareVersion": "0.1.0-beta.3",
+  "softwareVersion": "0.1.0-beta.4",
   "about": {
     "@type": "Thing",
     "name": "海岛奇兵声呐行动",
@@ -245,10 +245,10 @@
   #ordinary-panel .actions, .palette, #fleet-form .actions {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch;
   }
-  .actions button[data-outcome] { padding: 7px 3px; min-height: 52px; border-radius: 11px; font-size: 1rem; line-height: 1.15; font-weight: 720; }
-  .actions button#miss { background: #d6edff; color: #144f7a; border-color: #a6c9dc; box-shadow: 0 3px 0 #9cbdd1; }
-  .actions button#hit { color: var(--red); border-color: #e8b4a1; background: #ffdecb; box-shadow: 0 3px 0 #e7ac8e; }
-  .actions button#sink { color: var(--teal); border-color: #9bd9c8; background: #d2f5ea; box-shadow: 0 3px 0 #82c7b6; }
+  .actions button[data-outcome], #correction-dialog .actions button { padding: 7px 3px; min-height: 52px; border-radius: 11px; font-size: 1rem; line-height: 1.15; font-weight: 720; }
+  .actions button#miss, .actions button[data-correction="miss"] { background: #d6edff; color: #144f7a; border-color: #a6c9dc; box-shadow: 0 3px 0 #9cbdd1; }
+  .actions button#hit, .actions button[data-correction="hit"] { color: var(--red); border-color: #e8b4a1; background: #ffdecb; box-shadow: 0 3px 0 #e7ac8e; }
+  .actions button#sink, .actions button[data-correction="sink"] { color: var(--teal); border-color: #9bd9c8; background: #d2f5ea; box-shadow: 0 3px 0 #82c7b6; }
   .actions button:active:enabled, .stepper button:active:enabled { transform: translateY(2px); box-shadow: none; }
   #messages { margin-top: 10px; color: var(--teal); }
   #messages:empty, #batch-detail:empty { display: none; }
@@ -273,6 +273,10 @@
   }
   dialog::backdrop { background: #03111d99; }
   dialog h2 { margin-bottom: 6px; }
+  #correction-tip { margin: -5px 0 12px; text-align: center; }
+  #correction-dialog .actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; gap: 12px; }
+  #correction-dialog .actions button:disabled { box-shadow: none; }
+  #cancel-correction { grid-column: 1 / -1; }
   #fleet-rows { margin: 12px 0; }
   .fleet-row { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 6px 0; border-top: 1px solid var(--line); }
   .fleet-row .stepper { grid-template-columns: 44px 36px 44px; text-align: center; }
@@ -428,6 +432,7 @@
         <span><b class="sunk">■</b><span data-i18n="sink">击沉</span></span>
         <span><b>·</b><span data-i18n="revealed"></span></span>
       </p>
+      <p id="correction-tip" class="hint" data-i18n="editHint" hidden></p>
       <div id="ordinary-panel">
         <div class="actions">
           <button id="miss" type="button" data-outcome="miss" data-i18n="miss">打空</button>
@@ -465,7 +470,7 @@
         <p data-i18n="modelLimits">第 14–50 号海域沿用第 13 号配置，请按实机调整。本模型假设布局固定、合法布局等概率，潜艇之间不能贴边或贴角。</p>
         <p id="guide-link"><a lang="zh-CN" href="https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html" target="_blank" rel="noopener noreferrer">中文图解 · 只剩一枚普通弹，为什么换落点？</a></p>
         <footer class="credits">
-          <div class="identity"><strong data-i18n="brand">深蓝推演</strong><span class="version">v0.1.0-beta.3</span></div>
+          <div class="identity"><strong data-i18n="brand">深蓝推演</strong><span class="version">v0.1.0-beta.4</span></div>
           <p><span data-i18n="author"></span>　<span lang="zh-CN">郝东春</span> · <a href="https://github.com/lichenglicheng0057-dotcom/deepblue-sonar" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
           <p data-i18n="bugs"></p>
           <a href="mailto:2088367731@qq.com">2088367731@qq.com</a>
@@ -528,6 +533,18 @@ All other rights remain with their respective owners. A breach terminates the pe
     </section>
   </div>
 </main>
+<dialog id="correction-dialog" aria-labelledby="correction-title" aria-describedby="correction-hint">
+  <h2 id="correction-title"></h2>
+  <p id="correction-hint" class="hint" data-i18n="correctionHint"></p>
+  <div class="actions">
+    <button type="button" data-correction="miss" data-i18n="miss"></button>
+    <button type="button" data-correction="hit" data-i18n="hitOnly"></button>
+    <button type="button" data-correction="sink" data-i18n="sink"></button>
+    <button type="button" data-correction="unknown" data-i18n="clearMark"></button>
+    <button type="button" id="cancel-correction" data-i18n="cancel" autofocus></button>
+  </div>
+  <p id="correction-error" class="save-status error" role="alert"></p>
+</dialog>
 <dialog id="fleet-dialog" aria-labelledby="fleet-title">
   <form id="fleet-form">
     <h2 id="fleet-title"></h2>
@@ -621,7 +638,7 @@ const translations = {
     "coordinates": "盘面最上方是 A1。沿左斜边向下是 B1、C1，沿右斜边向下是 A2、A3。10×10 盘面可点右上角「放大」，拖动查看其他格，再点「还原」回到全盘。",
     "stockHelp": "先填游戏显示的余量，补弹时直接改数字。确认一发普通弹或一整批红弹只扣一枚对应弹种。清场后自动进入下一海域，保留两种余弹。第 13–50 号海域默认都是 10×10，艇长 2、2、3、4、5 格。",
     "shotHelp": "普通弹默认选中推荐格，直接点结果即可。实际投了其他位置时，先点对应格再录入结果。",
-    "correctionHelp": "如果只有一种结果符合当前盘面，网页会自动纠正「命中未沉」和「击沉」的误选。两种结果都可能时，可在普通弹模式下点已命中的格子或艇身更正，改标记不扣弹。",
+    "correctionHelp": "在普通弹模式下点已记录的格子，即可更正结果或清除标记。余弹不变，撤销可恢复原记录。若盘面只允许一种结果，录入新投弹时会自动纠正「命中未沉」和「击沉」的误选。",
     "fleetHelp": "左侧每个图标代表一艘艇，点数表示艇长，整艘击沉才变灰。点清单可调整本海域的初始艇数。",
     "probabilityHelp": "推荐区显示这一发的命中率和当发击沉率。击沉也算命中，两者不能相加。默认空盘和前四个海域的默认配置使用完整布局计数。其他盘面会尽量精确计数，组合太多时，从符合记录的完整布局中抽样，比较各格的概率。样本不足时只给选点建议。只剩一枚普通弹时，优先考虑当发击沉。",
     "redHelp": "红弹按可见结果记录，散落和保底机制暂不参与计算。切换海域会保留各盘记录，两种余弹共用同一份库存。盘面和余弹保存在当前浏览器。",
@@ -655,7 +672,7 @@ const translations = {
     "manualWithTip": "手动落点 · 推荐 {cell}",
     "manualHint": "核对落点后，点按钮记录结果。",
     "noTarget": "当前模型找不到可推荐的格子",
-    "noTargetHint": "点已命中的格子可更正击沉标记，也可以撤销上一步。",
+    "editHint": "点已记录的格子可更正，余弹不变。",
     "exact": "推荐落点 · 精确模型",
     "estimate": "推荐落点 · 近似估算",
     "rates": "命中 {hit} · 当发击沉 {sink}",
@@ -678,8 +695,12 @@ const translations = {
     "invalidAmmo": "请输入不小于 0 的整数余量。",
     "mustBeSunk": "按当前艇长和已知格，这艘艇已完整命中。",
     "cannotSink": "这组命中格还不能组成一艘完整的潜艇。",
-    "correctConfirm": "将 {cell} 所在潜艇改为「{status}」？这次更正不扣弹。",
-    "corrected": "已更正为{status}，未扣弹。",
+    "correctionTitle": "更正 {cell} · 原记录 {status}",
+    "correctionHint": "选择正确的结果。更正或清除标记都不改变余弹。",
+    "clearMark": "清除标记",
+    "correctionUnverified": "暂时无法确认更正后的盘面，请核对已记录的格子和艇长。",
+    "correctionPending": "请先处理待确认的红弹标记，再更正最后一艘艇。",
+    "corrected": "已将 {cell} 改为「{status}」，余弹不变。",
     "known": "这是已知格，请选一个未知格。",
     "enterOrdinary": "请先填写当前普通弹余量。",
     "recordedRed": "已记录 {count} 格，消耗 1 枚红弹。",
@@ -761,7 +782,7 @@ const translations = {
     "coordinates": "盤面最上方是 A1。沿左斜邊往下是 B1、C1，沿右斜邊往下是 A2、A3。10×10 盤面可點右上角「放大」，拖曳查看其他格，再點「還原」回到全盤。",
     "stockHelp": "請先填入遊戲中兩種炸彈的剩餘數量，補充後再更新。確認普通彈的結果時扣一枚普通彈。一次確認一枚紅彈的所有結果時，也只扣一枚紅彈。擊沉所有潛艇後會自動進入下一海域，兩種炸彈的剩餘數量都會保留。第 13–50 號海域的預設盤面為 10×10，潛艇長度為 2、2、3、4、5 格。",
     "shotHelp": "普通彈預設選中推薦格，直接點選結果即可。實際投彈位置不同時，先點該格再輸入結果。",
-    "correctionHelp": "如果只有一種結果符合目前盤面，網頁會自動修正「命中未沉」和「擊沉」的誤選。兩種結果都可能時，可在普通彈模式下點選已命中的格子或艇身更正，修改標記不扣彈。",
+    "correctionHelp": "在普通彈模式下點選已記錄的格子，就能修正結果或清除標記。剩餘炸彈數量不變，復原可恢復原紀錄。若盤面只允許一種結果，輸入新投彈結果時會自動修正「命中未沉」和「擊沉」的誤選。",
     "fleetHelp": "左側每個圖示代表一艘潛艇，圓點數量代表艇長。潛艇被擊沉後，圖示才會變灰。點選清單即可調整本海域開局時的潛艇數量。",
     "probabilityHelp": "推薦區會顯示這一發命中及擊沉潛艇的機率。擊沉也算命中，兩者不能相加。預設空盤及前四個海域的預設配置會計算所有合法佈局。其他盤面會盡量精確計數，組合太多時，從符合紀錄的完整佈局中抽樣，比較各格的機率。樣本不足時只提供落點建議。只剩一枚普通彈時，優先考慮當發擊沉。",
     "redHelp": "紅彈只記錄看得到的結果，計算時不考慮散布方式與保證命中機制。各海域分別保留盤面，共用兩種炸彈的庫存。盤面與剩餘數量都儲存在目前的瀏覽器。",
@@ -795,7 +816,7 @@ const translations = {
     "manualWithTip": "手動落點 · 推薦 {cell}",
     "manualHint": "核對落點後，點按鈕記錄結果。",
     "noTarget": "目前模型找不到可推薦的格子",
-    "noTargetHint": "點已命中的格子可修正擊沉標記，也可以復原上一步。",
+    "editHint": "點選已記錄的格子可修正，剩餘炸彈數量不變。",
     "exact": "推薦落點 · 精確模型",
     "estimate": "推薦落點 · 近似估算",
     "rates": "命中 {hit} · 本次擊沉 {sink}",
@@ -818,8 +839,12 @@ const translations = {
     "invalidAmmo": "請輸入不小於 0 的整數。",
     "mustBeSunk": "依目前的艇長與紀錄判斷，這艘潛艇的每一格都已命中。",
     "cannotSink": "這組命中格還不能組成一艘完整的潛艇。",
-    "correctConfirm": "將 {cell} 所在潛艇改為「{status}」？這次更正不扣彈。",
-    "corrected": "已更正為「{status}」，未扣彈。",
+    "correctionTitle": "修正 {cell} · 原紀錄 {status}",
+    "correctionHint": "選擇正確的結果。修正或清除標記都不會改變剩餘炸彈數量。",
+    "clearMark": "清除標記",
+    "correctionUnverified": "目前無法確認修正後的盤面，請核對已記錄的格子和艇長。",
+    "correctionPending": "請先處理待確認的紅彈標記，再修正最後一艘潛艇。",
+    "corrected": "已將 {cell} 改為「{status}」，剩餘炸彈數量不變。",
     "known": "這是已知格，請選一個未知格。",
     "enterOrdinary": "請先填入目前的普通彈餘量。",
     "recordedRed": "已記錄 {count} 格，消耗 1 枚紅彈。",
@@ -901,7 +926,7 @@ const translations = {
     "coordinates": "A1 is at the top. B1 and C1 run down the left edge. A2 and A3 run down the right. On a 10×10 board, tap “Zoom” and drag the board to see other cells. Tap “Reset zoom” to see the whole board again.",
     "stockHelp": "Enter the remaining counts for both bomb types and update them when you get more. Confirming a standard shot uses one standard bomb. Confirming all the results of a red bomb uses just one red bomb. When you clear a zone, the app takes you to the next one with both remaining counts intact. Zones 13–50 default to a 10×10 board with subs that span 2, 2, 3, 4 and 5 cells.",
     "shotHelp": "The suggested cell is selected for standard shots. Tap the result to record it. If you fired elsewhere, select that cell first.",
-    "correctionHelp": "If only one result fits the board, the app automatically corrects a mix-up between “Hit, not sunk” and “Sunk”. If either result fits, switch to standard bombs and tap a hit cell or a sunk sub to change the result. Corrections cost no bombs.",
+    "correctionHelp": "In standard bomb mode, tap a marked cell to correct the result or clear the mark. Your bomb counts stay the same. Undo restores the original mark. When recording a new shot, the app corrects a mix-up between “Hit, not sunk” and “Sunk” if only one result fits the board.",
     "fleetHelp": "Each icon on the left represents a sub. Its dots show its length. It turns gray when the sub sinks. Tap the list to edit the starting fleet for this zone.",
     "probabilityHelp": "The two percentages show the chance of a hit and of sinking a sub with this shot. A sink counts as a hit, so don’t add the two. The app counts complete layouts for default starting boards and throughout zones 1–4 with the default fleet. For other boards, it counts layouts when feasible. If there are too many, it samples complete layouts that match your records and compares the cells. With too few samples, it gives a suggestion without percentages. With one standard bomb left, it prioritizes sinking a sub now.",
     "redHelp": "For red bombs, record only what you see. The model ignores scatter and the guaranteed-hit rule. Each zone keeps its own board. All zones share the same supply of each bomb type. Your browser saves the boards and bomb counts locally.",
@@ -935,7 +960,7 @@ const translations = {
     "manualWithTip": "Manual · Suggested: {cell}",
     "manualHint": "Check the cell, then tap the result.",
     "noTarget": "No valid target found",
-    "noTargetHint": "Tap a hit to correct its status, or undo the last step.",
+    "editHint": "Tap a marked cell to edit it without changing your bomb counts.",
     "exact": "Suggested · Exact model",
     "estimate": "Suggested · Estimate",
     "rates": "Hit {hit} · Sink this shot {sink}",
@@ -958,8 +983,12 @@ const translations = {
     "invalidAmmo": "Enter 0 or a positive whole number.",
     "mustBeSunk": "The recorded hits cover this entire sub.",
     "cannotSink": "These hits do not yet form a complete sub.",
-    "correctConfirm": "Change the sub at {cell} to “{status}”? No bomb will be used.",
-    "corrected": "Changed to “{status}”. No bomb used.",
+    "correctionTitle": "Edit {cell} · Was {status}",
+    "correctionHint": "Choose the correct result. Editing or clearing a mark leaves bomb counts unchanged.",
+    "clearMark": "Clear mark",
+    "correctionUnverified": "Unable to verify this correction. Check the marked cells and sub lengths.",
+    "correctionPending": "Finish or clear the pending red bomb marks before correcting the last sub.",
+    "corrected": "Changed {cell} to “{status}”. Bomb counts unchanged.",
     "known": "This cell is known. Choose an unknown cell.",
     "enterOrdinary": "Enter the number of standard bombs you have left.",
     "recordedRed": "Cells recorded: {count}. Used 1 red bomb.",
@@ -1041,7 +1070,7 @@ const translations = {
     "coordinates": "一番上のマスが A1 です。左の辺に沿って下に B1、C1、右の辺に沿って下に A2、A3 と続きます。10×10 の盤面では、右上の「拡大」をタップしてからドラッグすると、他のマスを確認できます。「全体表示」で元に戻ります。",
     "stockHelp": "ゲームに表示された残弾数を入力し、補充したら数を更新してください。通常爆弾は1発分の結果を確定すると1個減ります。赤い爆弾は何マス分の結果をまとめて確定しても、減るのは1個です。全艦を撃沈すると、両方の残弾数を引き継いで自動的に次の海域へ進みます。海域13～50の初期設定は10×10で、潜水艦の長さは2、2、3、4、5マスです。",
     "shotHelp": "通常爆弾では推奨マスが選択済みです。結果をタップして記録します。別のマスを攻撃した場合は先にそのマスを選択してください。",
-    "correctionHelp": "盤面に合う結果が1つだけなら、「命中・未撃沈」と「撃沈」の入力ミスを自動修正します。両方とも可能な場合は通常爆弾モードで命中マスや艦体をタップして修正できます。修正で爆弾は減りません。",
+    "correctionHelp": "通常爆弾モードで記録済みのマスをタップすると、結果を修正したり、印を消したりできます。爆弾の残数は変わりません。操作を取り消すと元の記録に戻ります。新しい投弾結果を入力するとき、盤面に合う結果が1つだけなら「命中・未撃沈」と「撃沈」の入力ミスを自動修正します。",
     "fleetHelp": "左のアイコンは1つが潜水艦1隻を表します。点の数は艦の長さを示し、撃沈するとアイコンが灰色に変わります。リストをタップすると、この海域の開始時の隻数を変更できます。",
     "probabilityHelp": "推奨マスには、この1発で命中する確率と撃沈する確率が表示されます。命中には撃沈も含まれるので、2つの確率は足しません。初期設定の開始時と海域1～4の初期設定では、条件を満たす配置をすべて数えます。ほかの盤面でも可能な限り正確に数え、組み合わせが多すぎるときは記録に合う全艦の配置を抽出して各マスの確率を比較します。サンプルが不足すると推奨マスだけを表示します。通常爆弾が残り1個なら、この1発での撃沈を優先します。",
     "redHelp": "赤い爆弾は見えた結果だけを記録します。散り方と必中の仕組みは計算に含めません。海域を切り替えても各盤面は残り、残弾数は共通です。盤面と残弾数はこのブラウザに保存されます。",
@@ -1075,7 +1104,7 @@ const translations = {
     "manualWithTip": "手動選択 · 推奨 {cell}",
     "manualHint": "マスを確認して結果を記録します。",
     "noTarget": "推奨できるマスがありません",
-    "noTargetHint": "命中したマスをタップして撃沈の印を修正するか、直前の操作を取り消してください。",
+    "editHint": "記録済みのマスをタップして修正できます。爆弾の残数は変わりません。",
     "exact": "推奨マス · 厳密計算",
     "estimate": "推奨マス · 推定値",
     "rates": "命中 {hit} · この1発で撃沈 {sink}",
@@ -1098,8 +1127,12 @@ const translations = {
     "invalidAmmo": "0以上の整数を入力してください。",
     "mustBeSunk": "現在の記録では、この潜水艦のすべてのマスに命中しています。",
     "cannotSink": "この命中記録だけでは、まだ潜水艦1隻分になりません。",
-    "correctConfirm": "{cell} の潜水艦を「{status}」に変更しますか？爆弾は消費しません。",
-    "corrected": "「{status}」に修正しました。爆弾は消費していません。",
+    "correctionTitle": "{cell} を修正 · 元の記録：{status}",
+    "correctionHint": "正しい結果を選んでください。修正や印の削除で爆弾の残数は変わりません。",
+    "clearMark": "印を消す",
+    "correctionUnverified": "修正後の盤面を確認できません。記録済みのマスと潜水艦の長さを確認してください。",
+    "correctionPending": "最後の潜水艦を修正する前に、赤い爆弾の未確定の印を確定するか消してください。",
+    "corrected": "{cell} を「{status}」に修正しました。爆弾の残数は変わりません。",
     "known": "このマスは確認済みです。未確認のマスを選んでください。",
     "enterOrdinary": "通常爆弾の残数を入力してください。",
     "recordedRed": "{count} マスを記録し、赤い爆弾を1個消費しました。",
@@ -1181,7 +1214,7 @@ const translations = {
     "coordinates": "맨 위 칸이 A1입니다. 왼쪽 가장자리를 따라 내려가면 B1, C1이 있고 오른쪽에는 A2, A3이 있습니다. 10×10 보드에서는 오른쪽 위의 ‘확대’를 누른 뒤 보드를 드래그해 다른 칸을 확인하세요. ‘축소’를 누르면 보드 전체가 다시 보입니다.",
     "stockHelp": "게임에 표시된 남은 폭탄 수를 종류별로 입력하고, 폭탄을 보충할 때마다 수량을 수정하세요. 일반 폭탄은 한 번의 투하 결과를 확정할 때 1개가 차감됩니다. 빨간 폭탄은 여러 칸의 결과를 한꺼번에 확정해도 1개만 차감됩니다. 잠수함을 모두 격침하면 남은 폭탄을 가지고 다음 해역으로 자동 이동합니다. 13~50번 해역의 기본 보드는 10×10이며 잠수함 길이는 2, 2, 3, 4, 5칸입니다.",
     "shotHelp": "일반 폭탄은 추천 칸이 자동으로 선택됩니다. 결과를 눌러 기록하세요. 다른 곳에 투하했다면 먼저 해당 칸을 선택하세요.",
-    "correctionHelp": "현재 보드에 맞는 결과가 하나뿐이면 ‘명중·미격침’과 ‘격침’의 잘못된 선택을 자동으로 수정합니다. 둘 다 가능하면 일반 폭탄 모드에서 명중한 칸이나 격침된 잠수함을 눌러 수정할 수 있습니다. 폭탄은 줄어들지 않습니다.",
+    "correctionHelp": "일반 폭탄 모드에서 기록된 칸을 누르면 결과를 수정하거나 표시를 지울 수 있습니다. 남은 폭탄 수는 그대로이며, 실행 취소로 원래 기록을 복원할 수 있습니다. 새 투하 결과를 입력할 때 보드에 맞는 결과가 하나뿐이면 ‘명중·미격침’과 ‘격침’의 잘못된 선택을 자동으로 수정합니다.",
     "fleetHelp": "왼쪽 아이콘 하나가 잠수함 한 척을 나타냅니다. 점의 개수는 잠수함의 길이를 뜻하며, 격침하면 아이콘이 회색으로 바뀝니다. 목록을 눌러 이 해역의 시작 시점에 있던 잠수함 수를 조정하세요.",
     "probabilityHelp": "추천 영역에는 이번 투하로 잠수함에 명중할 확률과 격침할 확률이 표시됩니다. 명중에는 격침도 포함되므로 두 확률을 더하지 마세요. 기본 설정의 시작 보드와 1~4번 해역의 기본 설정에서는 가능한 모든 배치를 셉니다. 다른 보드에서도 가능하면 정확히 세고, 조합이 너무 많으면 기록과 일치하는 전체 배치에서 표본을 뽑아 각 칸의 확률을 비교합니다. 표본이 부족하면 추천 칸만 표시합니다. 일반 폭탄이 하나 남으면 이번 투하로 격침하는 것을 우선합니다.",
     "redHelp": "빨간 폭탄은 보이는 결과만 기록하며 분산 방식과 명중 보장은 계산에 반영하지 않습니다. 해역을 바꿔도 각 보드는 유지되며 남은 폭탄 수는 공유됩니다. 보드와 폭탄 수는 이 브라우저에 저장됩니다.",
@@ -1215,7 +1248,7 @@ const translations = {
     "manualWithTip": "수동 선택 · 추천 {cell}",
     "manualHint": "칸을 확인하고 결과를 기록하세요.",
     "noTarget": "추천할 칸이 없습니다",
-    "noTargetHint": "명중한 칸을 눌러 격침 표시를 수정하거나 직전 작업을 취소하세요.",
+    "editHint": "기록된 칸을 눌러 수정하세요. 남은 폭탄 수는 그대로입니다.",
     "exact": "추천 칸 · 정확한 모델",
     "estimate": "추천 칸 · 추정치",
     "rates": "명중 {hit} · 이번 투하로 격침 {sink}",
@@ -1238,8 +1271,12 @@ const translations = {
     "invalidAmmo": "0 이상의 정수를 입력하세요.",
     "mustBeSunk": "현재 기록상 이 잠수함의 모든 칸에 명중했습니다.",
     "cannotSink": "지금까지 명중한 칸만으로는 잠수함 한 척을 모두 맞혔다고 볼 수 없습니다.",
-    "correctConfirm": "{cell}의 잠수함을 ‘{status}’ 상태로 바꿀까요? 폭탄은 사용하지 않습니다.",
-    "corrected": "‘{status}’ 상태로 수정했습니다. 폭탄은 사용하지 않았습니다.",
+    "correctionTitle": "{cell} 수정 · 이전 기록 {status}",
+    "correctionHint": "올바른 결과를 선택하세요. 표시를 수정하거나 지워도 남은 폭탄 수는 그대로입니다.",
+    "clearMark": "표시 지우기",
+    "correctionUnverified": "수정한 보드를 확인할 수 없습니다. 기록된 칸과 잠수함 길이를 확인하세요.",
+    "correctionPending": "마지막 잠수함을 수정하기 전에 대기 중인 빨간 폭탄 표시를 확정하거나 지우세요.",
+    "corrected": "{cell}을(를) ‘{status}’로 수정했습니다. 남은 폭탄 수는 그대로입니다.",
     "known": "이미 확인된 칸입니다. 미확인 칸을 선택하세요.",
     "enterOrdinary": "일반 폭탄의 남은 수를 먼저 입력하세요.",
     "recordedRed": "{count}칸 기록. 빨간 폭탄 1개를 사용했습니다.",
@@ -1321,7 +1358,7 @@ const translations = {
     "coordinates": "Верхняя клетка — A1. По левому краю вниз идут B1 и C1, по правому — A2 и A3. На поле 10×10 нажмите «Увеличить» вверху справа и перетаскивайте поле. Для возврата нажмите «Всё поле».",
     "stockHelp": "Укажите, сколько бомб каждого типа осталось в игре. Обновляйте числа при пополнении запаса. За обычный выстрел списывается одна обычная бомба. За все отметки от одного сброса красной бомбы списывается только одна красная бомба. Когда все лодки потоплены, вы автоматически переходите в следующую зону с оставшимися бомбами обоих типов. В зонах 13–50 по умолчанию используется поле 10×10 с лодками длиной 2, 2, 3, 4 и 5 клеток.",
     "shotHelp": "Для обычной бомбы рекомендуемая клетка уже выбрана. Нажмите на результат. Если вы стреляли в другую клетку, сначала выберите её.",
-    "correctionHelp": "«Повреждена» означает попадание без потопления. Если по записям возможен только один из двух результатов, «Повреждена» или «Потоплена», помощник сам исправит ошибку. Если возможны оба, выберите обычную бомбу и нажмите на клетку с попаданием или на потопленную лодку. При исправлении бомбы не расходуются.",
+    "correctionHelp": "В режиме обычной бомбы нажмите на отмеченную клетку, чтобы исправить результат или убрать отметку. Запас бомб не изменится. Отмена вернёт прежнюю отметку. При записи нового броска приложение исправит путаницу между попаданием и потоплением, если возможен только один результат.",
     "fleetHelp": "Каждый значок слева обозначает лодку. Число точек показывает её длину. После потопления значок сереет. Нажмите на список, чтобы изменить начальный состав флота в этой зоне.",
     "probabilityHelp": "Показаны шансы попасть в лодку и потопить её этим выстрелом. Потопление уже входит в число попаданий, поэтому складывать проценты нельзя. Для начальных полей со стандартным флотом и в зонах 1–4 со стандартным флотом учитываются все допустимые расстановки. На других полях точный подсчёт используется по возможности. Если вариантов слишком много, помощник сравнивает клетки по выборке полных расстановок, согласующихся с записями. Если выборка мала, он показывает только цель. Для последней обычной бомбы важнее шанс потопления.",
     "redHelp": "Для красной бомбы запишите видимые результаты. Разброс и гарантированное попадание в расчёт не входят. При смене зоны каждое поле сохраняется, а запас бомб остаётся общим. Данные хранятся в этом браузере.",
@@ -1355,7 +1392,7 @@ const translations = {
     "manualWithTip": "Вручную · Совет: {cell}",
     "manualHint": "Проверьте клетку и укажите результат.",
     "noTarget": "Нет подходящей цели",
-    "noTargetHint": "Нажмите на клетку с попаданием, чтобы исправить отметку о потоплении, или отмените последнее действие.",
+    "editHint": "Нажмите на отмеченную клетку, чтобы исправить запись без изменения запаса бомб.",
     "exact": "Цель · Точная модель",
     "estimate": "Цель · Оценка",
     "rates": "Попасть {hit} · Потопить {sink}",
@@ -1378,8 +1415,12 @@ const translations = {
     "invalidAmmo": "Введите целое число не меньше нуля.",
     "mustBeSunk": "По записям все клетки этой лодки поражены.",
     "cannotSink": "Эти попадания ещё не образуют целую лодку.",
-    "correctConfirm": "Изменить статус лодки в {cell} на «{status}»? Бомба не расходуется.",
-    "corrected": "Новый статус: {status}. Бомба не израсходована.",
+    "correctionTitle": "Изменить {cell} · Было: {status}",
+    "correctionHint": "Выберите верный результат. При изменении или удалении отметки запас бомб не меняется.",
+    "clearMark": "Убрать отметку",
+    "correctionUnverified": "Не удалось проверить исправление. Проверьте отметки и длину лодок.",
+    "correctionPending": "Перед исправлением последней лодки подтвердите или удалите отметки красной бомбы.",
+    "corrected": "Новая отметка в {cell} — «{status}». Запас бомб не изменился.",
     "known": "Эта клетка уже известна. Выберите неизвестную.",
     "enterOrdinary": "Сначала укажите запас обычных бомб.",
     "recordedRed": "Записано клеток: {count}. Израсходована 1 красная бомба.",
@@ -1461,7 +1502,7 @@ const translations = {
     "coordinates": "La casilla superior es A1. Por el borde izquierdo siguen B1 y C1, y por el derecho, A2 y A3. En tableros de 10×10, toca «Ampliar», arrastra para explorar y toca «Reducir» para volver a la vista completa.",
     "stockHelp": "Anota cuántas bombas te quedan de cada tipo y actualiza las cifras cuando recibas más. Confirmar un disparo normal descuenta una bomba normal. Confirmar todos los resultados de una bomba roja descuenta una sola bomba roja. Al despejar la zona pasas automáticamente a la siguiente con las bombas que te quedan de ambos tipos. Las zonas 13–50 usan por defecto un tablero de 10×10 con submarinos de 2, 2, 3, 4 y 5 casillas.",
     "shotHelp": "Con la bomba normal se selecciona la casilla sugerida. Toca el resultado para registrarlo. Si disparaste en otra casilla, selecciónala primero.",
-    "correctionHelp": "Si el tablero solo admite uno de los dos resultados, la aplicación corrige automáticamente cualquier confusión entre «Impacto sin hundir» y «Hundido». Si ambos son posibles, selecciona la bomba normal y toca una casilla alcanzada o un submarino hundido para corregir la marca sin gastar otra bomba.",
+    "correctionHelp": "En el modo de bomba normal, toca una casilla marcada para corregir el resultado o borrar la marca. La cantidad de bombas se mantiene. Puedes deshacer el cambio. Al registrar un nuevo lanzamiento, la aplicación corrige la confusión entre impacto y hundimiento si solo un resultado es posible.",
     "fleetHelp": "Cada icono de la izquierda representa un submarino. Los puntos indican su longitud y el icono se vuelve gris al hundirse. Toca la lista para ajustar la flota inicial de la zona.",
     "probabilityHelp": "Se muestran las probabilidades de acertar y de hundir un submarino con este disparo. Hundirlo también cuenta como acierto, así que no sumes ambos porcentajes. Con las flotas predeterminadas se cuentan todas las disposiciones válidas al inicio y durante toda la partida en las zonas 1–4. En otros casos, si hay demasiadas combinaciones, se comparan las casillas con una muestra de disposiciones completas que coinciden con tus anotaciones. Si la muestra es insuficiente, solo se muestra la casilla sugerida. Con una sola bomba normal, se prioriza el hundimiento inmediato.",
     "redHelp": "Registra solo los resultados visibles de la bomba roja. El cálculo no tiene en cuenta la dispersión ni el impacto garantizado. Cada zona conserva su propio tablero y todas comparten las reservas de ambos tipos de bombas. Los datos se guardan en este navegador.",
@@ -1495,7 +1536,7 @@ const translations = {
     "manualWithTip": "Manual · Sugerencia: {cell}",
     "manualHint": "Revisa la casilla y anota el resultado.",
     "noTarget": "No hay una casilla válida",
-    "noTargetHint": "Toca una casilla con un impacto para corregir la marca de hundimiento o deshaz el último paso.",
+    "editHint": "Toca una casilla marcada para corregirla sin cambiar la cantidad de bombas.",
     "exact": "Objetivo · Modelo exacto",
     "estimate": "Objetivo · Estimación",
     "rates": "Acertar {hit} · Hundir ahora {sink}",
@@ -1518,8 +1559,12 @@ const translations = {
     "invalidAmmo": "Introduce un número entero igual o mayor que cero.",
     "mustBeSunk": "Los impactos registrados cubren todo este submarino.",
     "cannotSink": "Estos impactos aún no forman un submarino completo.",
-    "correctConfirm": "¿Cambiar el estado del submarino en {cell} a «{status}»? No se gastará ninguna bomba.",
-    "corrected": "Estado corregido: {status}. No se gastó ninguna bomba.",
+    "correctionTitle": "Editar {cell} · Antes: {status}",
+    "correctionHint": "Elige el resultado correcto. Cambiar o borrar una marca no modifica la cantidad de bombas.",
+    "clearMark": "Borrar marca",
+    "correctionUnverified": "No se ha podido verificar el cambio. Revisa las casillas marcadas y la longitud de los submarinos.",
+    "correctionPending": "Confirma o borra las marcas pendientes de la bomba roja antes de corregir el último submarino.",
+    "corrected": "{cell} ahora figura como «{status}». La cantidad de bombas no ha cambiado.",
     "known": "Esta casilla ya es conocida. Elige una desconocida.",
     "enterOrdinary": "Indica primero cuántas bombas normales te quedan.",
     "recordedRed": "Casillas registradas: {count}. Se usó 1 bomba roja.",
@@ -1601,7 +1646,7 @@ const translations = {
     "coordinates": "A casa do topo é A1. Desça pela borda esquerda até B1 e C1 ou pela direita até A2 e A3. No tabuleiro 10×10, toque em “Ampliar”, arraste para explorar e use “Reduzir” para voltar à vista completa.",
     "stockHelp": "Informe quantas bombas de cada tipo restam no jogo e atualize os valores quando receber mais. Confirmar um disparo comum gasta uma bomba comum. Confirmar todos os resultados de uma bomba vermelha gasta apenas uma bomba vermelha. Ao concluir a zona, você avança automaticamente para a próxima com as bombas restantes dos dois tipos. Por padrão, as zonas 13–50 têm um tabuleiro de 10×10 e submarinos de 2, 2, 3, 4 e 5 casas.",
     "shotHelp": "Para a bomba comum, a casa recomendada já está selecionada. Toque no resultado para registrá-lo. Se você atacou outra casa, selecione-a primeiro.",
-    "correctionHelp": "Se só um resultado for possível, o aplicativo corrige automaticamente a marcação entre “Acerto sem afundar” e “Afundado”. Se os dois forem possíveis, selecione a bomba comum e toque em uma casa atingida ou em um submarino afundado para corrigir a marca sem gastar outra bomba.",
+    "correctionHelp": "No modo de bomba comum, toque em uma casa marcada para corrigir o resultado ou apagar a marca. A quantidade de bombas permanece a mesma. Use Desfazer para restaurar a marca anterior. Ao registrar um novo lançamento, o aplicativo corrige a troca entre acerto e afundamento se apenas um resultado for possível.",
     "fleetHelp": "Cada ícone à esquerda representa um submarino. Os pontos mostram o tamanho, e o ícone fica cinza quando o submarino afunda. Toque na lista para ajustar a frota inicial da zona.",
     "probabilityHelp": "O painel mostra as chances de acertar e de afundar um submarino com este disparo. Afundar também conta como acerto, então não some os percentuais. Com as frotas padrão, o app conta todas as disposições válidas no início e durante toda a partida nas zonas 1–4. Nos demais casos, se houver combinações demais, ele compara as casas usando uma amostra de disposições completas compatíveis com seus registros. Se a amostra for insuficiente, mostra apenas a casa sugerida. Com uma única bomba comum, a prioridade é afundar um submarino neste disparo.",
     "redHelp": "Registre apenas os resultados visíveis da bomba vermelha. O cálculo não considera a dispersão nem o acerto garantido. Cada zona mantém seu tabuleiro e todas compartilham o estoque dos dois tipos de bomba. Os dados ficam salvos neste navegador.",
@@ -1635,7 +1680,7 @@ const translations = {
     "manualWithTip": "Manual · Sugestão: {cell}",
     "manualHint": "Confira a casa e registre o resultado.",
     "noTarget": "Nenhum alvo válido",
-    "noTargetHint": "Toque em uma casa atingida para corrigir a marca de afundamento ou desfaça a última ação.",
+    "editHint": "Toque em uma casa marcada para corrigir o resultado sem alterar a quantidade de bombas.",
     "exact": "Alvo · Modelo exato",
     "estimate": "Alvo · Estimativa",
     "rates": "Acertar {hit} · Afundar agora {sink}",
@@ -1658,8 +1703,12 @@ const translations = {
     "invalidAmmo": "Digite um número inteiro igual ou maior que zero.",
     "mustBeSunk": "Os acertos registrados cobrem todo o submarino.",
     "cannotSink": "Esses acertos ainda não formam um submarino completo.",
-    "correctConfirm": "Mudar o estado do submarino em {cell} para “{status}”? Nenhuma bomba será usada.",
-    "corrected": "Corrigido para {status}. Nenhuma bomba foi usada.",
+    "correctionTitle": "Editar {cell} · Antes: {status}",
+    "correctionHint": "Escolha o resultado correto. Alterar ou apagar a marca não muda a quantidade de bombas.",
+    "clearMark": "Apagar marca",
+    "correctionUnverified": "Não foi possível verificar a correção. Confira as casas marcadas e o tamanho dos submarinos.",
+    "correctionPending": "Confirme ou apague as marcas pendentes da bomba vermelha antes de corrigir o último submarino.",
+    "corrected": "{cell} agora está marcada como “{status}”. A quantidade de bombas não mudou.",
     "known": "Esta casa já é conhecida. Escolha uma casa desconhecida.",
     "enterOrdinary": "Informe primeiro quantas bombas comuns restam.",
     "recordedRed": "Casas registradas: {count}. Foi usada 1 bomba vermelha.",
@@ -1741,7 +1790,7 @@ const translations = {
     "coordinates": "La case du haut est A1. Le long du bord gauche viennent B1 et C1. À droite, ce sont A2 et A3. Sur une grille de 10×10, touchez « Agrandir » en haut à droite, puis faites glisser la grille. Touchez « Réduire » pour revoir toute la grille.",
     "stockHelp": "Indiquez combien de bombes de chaque type il vous reste dans le jeu. Mettez ces nombres à jour quand vous recevez de nouvelles bombes. Valider un tir standard coûte une bombe standard. Valider tous les résultats d’une bombe rouge ne coûte qu’une seule bombe rouge. Une fois tous les sous-marins coulés, vous passez automatiquement à la zone suivante avec les bombes restantes. Par défaut, les zones 13 à 50 ont une grille de 10×10 et des sous-marins de 2, 2, 3, 4 et 5 cases.",
     "shotHelp": "Avec une bombe standard, la case conseillée est présélectionnée. Touchez le résultat pour l’enregistrer. Si vous avez visé une autre case, sélectionnez-la d’abord.",
-    "correctionHelp": "Si un seul résultat est possible, l’outil corrige automatiquement toute confusion entre « Touché, non coulé » et « Coulé ». Si les deux sont possibles, sélectionnez la bombe standard et touchez une case déjà touchée ou un sous-marin coulé pour corriger la marque sans dépenser de bombe.",
+    "correctionHelp": "En mode bombe standard, touchez une case marquée pour corriger le résultat ou effacer la marque. Le stock de bombes reste inchangé. Vous pouvez annuler la correction. Lors de la saisie d’un nouveau tir, l’outil corrige une confusion entre « Touché, non coulé » et « Coulé » si un seul résultat est possible.",
     "fleetHelp": "Chaque icône à gauche représente un sous-marin. Le nombre de points indique sa longueur. L’icône devient grise une fois le sous-marin coulé. Touchez la liste pour modifier la flotte initiale de la zone.",
     "probabilityHelp": "Les deux valeurs indiquent les chances de toucher un sous-marin et de le couler avec ce tir. Un sous-marin coulé compte aussi comme touché. Ne les additionnez pas. Avec les flottes par défaut, le calcul tient compte de toutes les dispositions valides au départ et pendant toute la partie dans les zones 1 à 4. Dans les autres cas, si les combinaisons sont trop nombreuses, les cases sont comparées à partir d’un échantillon de dispositions complètes compatibles avec vos relevés. Si l’échantillon est insuffisant, seule la case conseillée apparaît. Avec une seule bombe standard, la priorité est de couler un sous-marin dès ce tir.",
     "redHelp": "Pour la bombe rouge, indiquez uniquement les résultats visibles. Le calcul ne tient compte ni de la dispersion ni de la garantie de toucher une cible. Chaque zone conserve sa grille et toutes les zones partagent les mêmes réserves de bombes. Ces données sont enregistrées dans ce navigateur.",
@@ -1775,7 +1824,7 @@ const translations = {
     "manualWithTip": "Manuel · Conseil : {cell}",
     "manualHint": "Vérifiez la case et notez le résultat.",
     "noTarget": "Aucune cible valable",
-    "noTargetHint": "Touchez une case atteinte pour corriger la mention « Coulé » ou annulez la dernière action.",
+    "editHint": "Touchez une case marquée pour la corriger sans modifier le stock de bombes.",
     "exact": "Cible · Modèle exact",
     "estimate": "Cible · Estimation",
     "rates": "Toucher {hit} · Couler {sink}",
@@ -1798,8 +1847,12 @@ const translations = {
     "invalidAmmo": "Saisissez un nombre entier supérieur ou égal à zéro.",
     "mustBeSunk": "Toutes les cases de ce sous-marin ont déjà été touchées.",
     "cannotSink": "Les cases touchées ne forment pas encore un sous-marin complet.",
-    "correctConfirm": "Passer le sous-marin en {cell} à l’état « {status} » ? Aucune bombe ne sera utilisée.",
-    "corrected": "État corrigé : {status}. Aucune bombe utilisée.",
+    "correctionTitle": "Modifier {cell} · Avant : {status}",
+    "correctionHint": "Choisissez le bon résultat. Modifier ou effacer une marque ne change pas le stock de bombes.",
+    "clearMark": "Effacer la marque",
+    "correctionUnverified": "Impossible de vérifier la correction. Vérifiez les cases marquées et la longueur des sous-marins.",
+    "correctionPending": "Confirmez ou effacez les marques en attente de la bombe rouge avant de corriger le dernier sous-marin.",
+    "corrected": "{cell} est désormais marqué « {status} ». Le stock de bombes reste inchangé.",
     "known": "Cette case est déjà connue. Choisissez une case inconnue.",
     "enterOrdinary": "Indiquez d’abord combien de bombes standard il vous reste.",
     "recordedRed": "Cases enregistrées : {count}. Une bombe rouge utilisée.",
@@ -1881,7 +1934,7 @@ const translations = {
     "coordinates": "Ganz oben liegt A1. Am linken Rand folgen nach unten B1 und C1, am rechten A2 und A3. Auf einem 10×10-Spielfeld oben rechts auf „Zoom“ tippen und das Spielfeld verschieben. „Übersicht“ zeigt wieder das ganze Spielfeld.",
     "stockHelp": "Für beide Bombentypen den Restbestand aus dem Spiel eintragen und bei Nachschub aktualisieren. Pro bestätigtem Standardschuss wird eine Standardbombe abgezogen. Alle Ergebnisse einer roten Bombe zusammen bestätigen, auch Fehlschüsse. Dafür wird nur eine rote Bombe abgezogen. Sobald alle U-Boote versenkt sind, geht es automatisch mit dem Restbestand beider Bombentypen ins nächste Gebiet. Die Gebiete 13–50 haben standardmäßig ein 10×10-Spielfeld mit U-Booten von 2, 2, 3, 4 und 5 Feldern Länge.",
     "shotHelp": "Für Standardbomben ist das empfohlene Feld vorausgewählt. Zum Eintragen das Ergebnis antippen. Bei einem anderen Ziel zuerst das tatsächlich beschossene Feld wählen.",
-    "correctionHelp": "Passt nur eines der beiden Ergebnisse zum Spielfeld, korrigiert die App Verwechslungen zwischen „Getroffen, nicht versenkt“ und „Versenkt“ automatisch. Sind beide möglich, die Standardbombe auswählen und ein getroffenes Feld oder ein versenktes U-Boot antippen. Die Korrektur verbraucht keine Bombe.",
+    "correctionHelp": "Im Standardbombenmodus ein markiertes Feld antippen, um das Ergebnis zu ändern oder die Markierung zu löschen. Der Bombenvorrat bleibt gleich. Rückgängig stellt die ursprüngliche Markierung wieder her. Beim Eintragen eines neuen Wurfs korrigiert die App Verwechslungen zwischen „Getroffen, nicht versenkt“ und „Versenkt“, wenn nur ein Ergebnis möglich ist.",
     "fleetHelp": "Jedes Symbol links steht für ein U-Boot. Die Punkte zeigen die Länge. Nach dem Versenken wird das Symbol grau. Zum Ändern der Startflotte die Liste antippen.",
     "probabilityHelp": "Die beiden Werte zeigen die Chancen, mit diesem Schuss ein U-Boot zu treffen und es zu versenken. Ein versenktes U-Boot zählt auch als Treffer. Die Werte daher nicht addieren. Bei Standardflotten zählt das Modell zu Beginn und in den Gebieten 1–4 während der ganzen Runde alle zulässigen Anordnungen. Bei zu vielen Möglichkeiten vergleicht es die Felder anhand einer Stichprobe vollständiger Anordnungen, die zu deinen Einträgen passen. Ist die Stichprobe zu klein, zeigt es nur das empfohlene Feld. Bei der letzten Standardbombe hat das Versenken mit diesem Schuss Vorrang.",
     "redHelp": "Bei roten Bomben nur sichtbare Ergebnisse eintragen. Streuung und garantierte Treffer gehen nicht in die Berechnung ein. Jedes Gebiet behält sein eigenes Spielfeld. Beide Bombenvorräte gelten für alle Gebiete. Die Daten werden in diesem Browser gespeichert.",
@@ -1915,7 +1968,7 @@ const translations = {
     "manualWithTip": "Manuell · Tipp: {cell}",
     "manualHint": "Feld prüfen und Ergebnis eintragen.",
     "noTarget": "Kein gültiges Ziel gefunden",
-    "noTargetHint": "Ein getroffenes Feld antippen, um die Markierung „Versenkt“ zu korrigieren, oder die letzte Aktion rückgängig machen.",
+    "editHint": "Ein markiertes Feld antippen, um es zu ändern. Der Bombenvorrat bleibt gleich.",
     "exact": "Ziel · Exaktes Modell",
     "estimate": "Ziel · Schätzung",
     "rates": "Treffer {hit} · Versenken {sink}",
@@ -1938,8 +1991,12 @@ const translations = {
     "invalidAmmo": "0 oder eine positive ganze Zahl eingeben.",
     "mustBeSunk": "Die erfassten Treffer decken das gesamte U-Boot ab.",
     "cannotSink": "Diese Treffer bilden noch kein vollständiges U-Boot.",
-    "correctConfirm": "Status des U-Boots bei {cell} auf „{status}“ setzen? Es wird keine Bombe verbraucht.",
-    "corrected": "Status auf „{status}“ geändert. Keine Bombe verbraucht.",
+    "correctionTitle": "{cell} ändern · Bisher: {status}",
+    "correctionHint": "Das richtige Ergebnis auswählen. Ändern oder Löschen einer Markierung lässt den Bombenvorrat unverändert.",
+    "clearMark": "Markierung löschen",
+    "correctionUnverified": "Die Korrektur lässt sich nicht prüfen. Markierungen und U-Boot-Längen kontrollieren.",
+    "correctionPending": "Vor der Korrektur des letzten U-Boots die offenen Markierungen der roten Bombe bestätigen oder löschen.",
+    "corrected": "{cell} wurde auf „{status}“ geändert. Der Bombenvorrat bleibt gleich.",
     "known": "Dieses Feld ist bereits bekannt. Ein unbekanntes Feld wählen.",
     "enterOrdinary": "Zuerst die Anzahl der übrigen Standardbomben eingeben.",
     "recordedRed": "Felder erfasst: {count}. Eine rote Bombe verbraucht.",
@@ -2931,40 +2988,65 @@ function readAmmo(type, final = false) {
   if (final) input.value = state.ammo[type];
 }
 
-function correctMark(index) {
-  const board = currentBoard();
-  const sunk = board.sunk.find(ship => ship.includes(index));
-  let updated;
-  if (sunk) {
-    updated = { ...board, sunk: board.sunk.filter(ship => ship !== sunk) };
-    if (checkFleet(state.zone, updated) !== true) {
-      announce(notice("mustBeSunk"), true);
-      return;
-    }
-  } else {
-    try {
-      const result = applyResults(state.zone, board, { [index]: "sink" });
-      if (!result.newlySunk.length) {
-        announce(notice("cannotSink"), true);
-        return;
-      }
-      updated = result.board;
-    } catch (error) {
-      announce(error.notice, true);
-      return;
-    }
-  }
+const correctionDialog = byId("correction-dialog");
+
+function openCorrection(index, cell) {
+  const current = cell === "sunk" ? "sink" : cell;
   const label = coordinate(index, gridSize(state.zone));
-  const status = notice(sunk ? "hitOnly" : "sink");
-  if (!window.confirm(t("correctConfirm", { cell: label, status }))) return;
-  commitBoard(updated, [notice("corrected", { status })]);
+  correctionDialog.dataset.index = index;
+  byId("correction-title").textContent = t("correctionTitle", { cell: label, status: t(cellNames[current]) });
+  byId("correction-error").textContent = "";
+  for (const button of correctionDialog.querySelectorAll("[data-correction]")) {
+    button.disabled = button.dataset.correction === current;
+  }
+  correctionDialog.showModal();
+}
+
+function correctMark(result) {
+  const index = Number(correctionDialog.dataset.index);
+  const zone = state.zone;
+  const board = currentBoard();
+  // Replace just this observation. The other cells of a reopened hull remain hits.
+  let updated = {
+    ...board,
+    observed: { ...board.observed },
+    sunk: board.sunk.filter(ship => !ship.includes(index))
+  };
+  delete updated.observed[index];
+  try {
+    if (result !== "unknown") {
+      const applied = applyResults(zone, updated, { [index]: result });
+      if (applied.corrected) {
+        throw feedbackError(result === "sink" ? "cannotSink" : "mustBeSunk");
+      }
+      updated = applied.board;
+    }
+    const valid = checkFleet(zone, updated);
+    if (valid === false) throw feedbackError("inconsistent");
+    if (valid === null) throw feedbackError("correctionUnverified");
+    if (Object.keys(draft.batch).length && !remainingFleet(zone, updated).length) {
+      throw feedbackError("correctionPending");
+    }
+  } catch (error) {
+    if (!error.notice) throw error;
+    byId("correction-error").textContent = error.message;
+    return;
+  }
+  correctionDialog.close();
+  const cell = coordinate(index, gridSize(zone));
+  commitBoard(updated, [notice("corrected", { cell, status: notice(cellNames[result]) })]);
+}
+
+byId("cancel-correction").addEventListener("click", () => correctionDialog.close());
+for (const button of correctionDialog.querySelectorAll("[data-correction]")) {
+  button.addEventListener("click", () => correctMark(button.dataset.correction));
 }
 
 function selectCell(index) {
   const cell = visibleBoard(currentBoard(), gridSize(state.zone))[index];
   if (draft.mode === "ordinary") {
-    if (cell === "hit" || cell === "sunk") {
-      correctMark(index);
+    if (cell === "miss" || cell === "hit" || cell === "sunk") {
+      openCorrection(index, cell);
       return;
     }
     if (cell !== "unknown") {
@@ -3100,12 +3182,26 @@ boardElement.addEventListener("pointercancel", () => { press = null; });
 boardElement.addEventListener("pointerup", event => {
   if (press?.id !== event.pointerId) return;
   const index = press.index;
+  if (index !== cellAt(event) || cellButtons[index].disabled) {
+    press = null;
+    return;
+  }
+  // Wait for the tap's click before opening a dialog under the same finger.
+  if (cellButtons[index].hasAttribute("aria-haspopup")) {
+    press.edit = true;
+    return;
+  }
   press = null;
-  if (index === cellAt(event) && !cellButtons[index].disabled) selectCell(index);
+  selectCell(index);
 });
 boardElement.addEventListener("click", event => {
   // Keyboard and assistive technology activate the native buttons without a pointer.
-  if (event.detail !== 0 || event.pointerType) return;
+  if (event.detail !== 0 || event.pointerType) {
+    const edit = press?.edit ? press.index : null;
+    press = null;
+    if (edit !== null) selectCell(edit);
+    return;
+  }
   const button = event.target.closest("button[data-cell]");
   if (button && !button.disabled) selectCell(Number(button.dataset.cell));
 });
@@ -3231,7 +3327,7 @@ function renderRecommendation(size, target, finished) {
     note.textContent = t("manualHint");
   } else if (!recommendation) {
     title.textContent = t("noTarget");
-    note.textContent = t("noTargetHint");
+    note.textContent = t("editHint");
   } else {
     const { exact, hit, sink, total } = recommendation;
     title.textContent = t(exact ? "exact" : "estimate");
@@ -3250,6 +3346,8 @@ function renderEntry() {
   const target = activeCell();
   const finished = !remainingFleet(state.zone, currentBoard()).length;
   renderRecommendation(size, target, finished);
+  byId("correction-tip").hidden = red || !Object.keys(currentBoard().observed).length
+    || (!finished && state.ammo.ordinary && target === null);
   byId("ordinary-panel").hidden = red || finished;
   byId("red-panel").hidden = !red || finished;
   byId("palette").hidden = !red || finished;
@@ -3270,7 +3368,10 @@ function renderEntry() {
     if (pending) labels.push(t("pending", { result: t(cellNames[pending]) }));
     button.setAttribute("aria-label", labels.join(", "));
     button.setAttribute("aria-pressed", String(selected || Boolean(pending)));
-    button.disabled = finished;
+    const editable = !red && cell !== "unknown" && cell !== "revealed";
+    button.disabled = finished && !editable;
+    if (editable) button.setAttribute("aria-haspopup", "dialog");
+    else button.removeAttribute("aria-haspopup");
   }
   document.querySelectorAll("[data-outcome]").forEach(button => {
     button.disabled = target === null || !state.ammo.ordinary || finished || red;

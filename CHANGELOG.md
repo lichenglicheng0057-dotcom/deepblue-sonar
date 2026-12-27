@@ -1,5 +1,15 @@
 # 更新记录 · Changelog
 
+## v0.1.0-beta.4 · 2026-12-27 · 更正旧标记 / Edit recorded results
+
+- 在普通弹模式下点已记录的格子，可改为「打空」「命中未沉」「击沉」或清除标记。更正和清除都不改变余弹。确认后重新推演，点「撤销上一步」可恢复更正前的盘面。
+- 如果更正与其他记录冲突，或无法核实更正后的布局，页面会保留原记录并提示核对。红弹继续按批次录入。
+- 沿用 beta.3 的选点算法和格式 2 存档。更换离线文件前，请先在旧版「存档管理」中导出 JSON，必要时在新版导入。
+
+- In standard bomb mode, tap a marked cell to change the result to **Miss**, **Hit, not sunk** or **Sunk**, or clear the mark. Your bomb counts stay the same. The app recalculates the recommendation after the edit. **Undo** restores the previous board.
+- If an edit conflicts with other records or the resulting layout cannot be verified, the app keeps the original record and prompts you to check it. Red bomb results are still entered in batches.
+- This release uses the beta.3 targeting algorithm and supports format 2 saves. Before switching offline files, export a JSON backup under **Manage saves** and import it into the new file if needed.
+
 ## v0.1.0-beta.3 · 2026-12-27 · 普通弹选点 / Standard bomb targeting
 
 - 默认开局按完整舰队的合法布局精确计数。以第 5 号海域为例，首发推荐从 D4 改为 A4。按模型计算，两格的命中率分别为 20.37% 和 32.42%。

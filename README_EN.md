@@ -2,9 +2,9 @@
 
 # DeepBlue Sonar | Boom Beach Sonar Ops · Advanced Probability & Strategy
 
-**[Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[简体中文](README.md)　·　[Offline download](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.3/DeepBlue-Sonar-v0.1.0-beta.3.html)　·　[Worked example in Chinese](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[The math](mathematics/README_EN.md)　·　[Feedback and contributions](CONTRIBUTING.md)
+**[Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[简体中文](README.md)　·　[Offline download](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.4/DeepBlue-Sonar-v0.1.0-beta.4.html)　·　[Worked example in Chinese](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[The math](mathematics/README_EN.md)　·　[Feedback and contributions](CONTRIBUTING.md)
 
-**v0.1.0-beta.3**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
+**v0.1.0-beta.4**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
 
 Even a miss tells you where a submarine cannot be. Enter the results you see in Boom Beach Sonar Ops, and DeepBlue Sonar will suggest where to drop your next standard bomb. You’ll see two percentages for that cell, one for **hitting a sub** and one for **sinking it with this shot**. A sink also counts as a hit, so don’t add the two.
 
@@ -18,7 +18,7 @@ This unofficial fan tool is not endorsed by Supercell. See the [Supercell Fan Co
 
 1. **Set up the board.** Choose your zone and enter the remaining counts for both bomb types. Tap the fleet list to check how many subs of each length were there at the start, including any you’ve sunk.
 2. **Find the gold cell.** A1 is at the top of the board. B1 and C1 run down the left edge. A2 and A3 run down the right.
-3. **Record a standard shot.** Fire in the game. The suggested cell is already selected in the app. If you fired elsewhere, tap that cell first. Then choose **Miss**, **Hit, not sunk** or **Sunk**. Tap **Undo** to take back the last entry.
+3. **Record a standard shot.** Fire in the game. The suggested cell is already selected in the app. If you fired elsewhere, tap that cell first. Then choose **Miss**, **Hit, not sunk** or **Sunk**. To fix an earlier entry, tap the marked cell and change or clear the mark. Your bomb counts stay the same. Tap **Undo** to restore the previous record.
 4. **Record a red bomb.** Choose **Red bomb results**. Mark every visible result, including misses. For each sub you sank, mark exactly one of its cells as **Sunk**. Tap **Confirm 1 red bomb** once for the whole batch.
 
 When you clear a zone, the app moves to the next one and carries over both bomb counts. On a 10×10 board, tap **Zoom** and drag to see other cells.

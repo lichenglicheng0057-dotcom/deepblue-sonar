@@ -2,9 +2,9 @@
 
 # 深蓝推演｜海岛奇兵声呐行动 · 数学概率与策略的极致推演
 
-**[立即在线使用](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[English](README_EN.md)　·　[离线下载](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.3/DeepBlue-Sonar-v0.1.0-beta.3.html)　·　[新手图解](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[数学原理](mathematics/README.md)　·　[反馈与贡献](CONTRIBUTING.md)
+**[立即在线使用](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[English](README_EN.md)　·　[离线下载](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.4/DeepBlue-Sonar-v0.1.0-beta.4.html)　·　[新手图解](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[数学原理](mathematics/README.md)　·　[反馈与贡献](CONTRIBUTING.md)
 
-**v0.1.0-beta.3**　免费使用　·　十种语言　·　手机与电脑　·　无需登录
+**v0.1.0-beta.4**　免费使用　·　十种语言　·　手机与电脑　·　无需登录
 
 在《海岛奇兵》声呐行动（Boom Beach Sonar Ops）中，投空一发也能排除潜艇的位置。深蓝推演（DeepBlue Sonar）根据你手动记录的结果，推荐下一枚普通弹的落点，分别告诉你这发**命中**和**立即击沉**的机会。你可以随时改选，投弹操作始终由你在游戏内完成。
 
@@ -16,7 +16,7 @@
 
 1. 选择海域，填入两种余弹。点击棋盘左侧的潜艇清单，核对开局艇数和艇长。
 2. 找到金黄色推荐格。最上方为 A1，沿左边向下依次是 B1、C1，沿右边向下是 A2、A3。
-3. 在游戏中投弹。在助手里点「打空」「命中未沉」或「击沉」。若投在别处，先点实际落点。误操作可撤销。
+3. 在游戏中投弹。在助手里点「打空」「命中未沉」或「击沉」。若投在别处，先点实际落点。记错了就点已记录的格子，改结果或清除标记，余弹不变。点「撤销上一步」可恢复原记录。
 4. 红弹用「红弹批量录入」。按实机结果标记各格，整批确认只扣一枚。清场进入下一海域，余弹结转。
 
 <table>
