@@ -2,9 +2,9 @@
 
 # 深蓝推演｜海岛奇兵声呐行动 · 数学概率与策略的极致推演
 
-**[立即在线使用](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[English](README_EN.md)　·　[离线下载](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[新手图解](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[数学原理](mathematics/README.md)　·　[反馈与贡献](CONTRIBUTING.md)
+**[立即在线使用](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[English](README_EN.md)　·　[离线下载](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.3/DeepBlue-Sonar-v0.1.0-beta.3.html)　·　[新手图解](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[数学原理](mathematics/README.md)　·　[反馈与贡献](CONTRIBUTING.md)
 
-**v0.1.0-beta.2**　免费使用　·　十种语言　·　手机与电脑　·　无需登录
+**v0.1.0-beta.3**　免费使用　·　十种语言　·　手机与电脑　·　无需登录
 
 在《海岛奇兵》声呐行动（Boom Beach Sonar Ops）中，投空一发也能排除潜艇的位置。深蓝推演（DeepBlue Sonar）根据你手动记录的结果，推荐下一枚普通弹的落点，分别告诉你这发**命中**和**立即击沉**的机会。你可以随时改选，投弹操作始终由你在游戏内完成。
 
@@ -20,7 +20,7 @@
 4. 红弹用「红弹批量录入」。按实机结果标记各格，整批确认只扣一枚。清场进入下一海域，余弹结转。
 
 <table>
-<tr><td width="33%" align="center"><img src="assets/screenshots/zh-center.png" alt="两次打空后锁定 B2" width="300"><br><b>两次打空后锁定 B2</b></td><td width="33%" align="center"><img src="assets/screenshots/zh-hit.png" alt="沿已命中位置追击" width="300"><br><b>沿已命中位置追击</b></td><td width="33%" align="center"><img src="assets/screenshots/zh-large.png" alt="10×10 盘面估算" width="300"><br><b>10×10 盘面估算</b></td></tr>
+<tr><td width="33%" align="center"><img src="assets/screenshots/zh-center.png" alt="两次打空后锁定 B2" width="300"><br><b>两次打空后锁定 B2</b></td><td width="33%" align="center"><img src="assets/screenshots/zh-hit.png" alt="沿已命中位置追击" width="300"><br><b>沿已命中位置追击</b></td><td width="33%" align="center"><img src="assets/screenshots/zh-large.png" alt="10×10 首发推荐" width="300"><br><b>10×10 首发推荐</b></td></tr>
 </table>
 
 ## 两次打空，为什么 B2 反而必中？
@@ -39,8 +39,8 @@
 
 ## 怎么理解概率
 
-- 假设本局潜艇位置固定，合法布局等可能，潜艇沿行列放置，不能互相贴边或贴角。第 1–4 号默认海域枚举完整布局。实际游戏的布局分布尚未确认。
-- 大盘和复杂自定义盘面先按局部摆放评分选点，再对推荐格用完整布局加权采样估计概率。样本不够时不显示百分比。百分比只描述这一发，不能保证全局最优、实际奖励或命中结果。
+- 假设本局潜艇位置固定，合法布局等可能，潜艇沿行列放置，不能互相贴边或贴角。默认空盘和第 1–4 号海域的默认配置使用完整布局计数。实际游戏的布局分布尚未确认。
+- 大盘有投弹记录后，程序会在可行时直接计数。组合太多时，从符合记录的完整布局中加权抽样，比较各格后推荐一格。样本不够时不显示百分比。百分比只描述这一发，不能保证全局最优、实际奖励或命中结果。
 - 1–13 号海域有本期实机截图依据，14–50 号默认沿用第 13 号配置，请以游戏为准。红弹仅记录可见结果，暂不预测散落和保底。10×10 盘可放大、拖动。
 
 ## 备份和换设备

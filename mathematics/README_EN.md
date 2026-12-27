@@ -49,14 +49,14 @@ A second implementation checked the spacing by comparing pairs of cells and repr
 
 In zones 1–4, `usesExactModel` enables enumeration through `legalLayouts` and `exactScores` when the starting fleet has at most three subs. All other boards use the method below.
 
-## How the app estimates probabilities on larger boards
+## Opening shots and larger boards
 
-1. **Score the cells.** For each remaining sub length, `approximateScores` counts the possible positions that cover each unknown cell, weighting each position by the number of subs of that length. If any position can explain existing hits, the hit score instead counts how many hits each position explains, with the same weight for repeated lengths. Positions with only one unhit cell also contribute to that cell’s sink score. Scoring individual positions doesn’t establish that the whole fleet can fit together.
-2. **Choose a target.** `chooseCell` considers unknown cells with a positive hit score. Normally the highest hit score wins, with the sink score breaking ties. With one standard bomb left, the order reverses. Any remaining tie goes to the first cell in row order, then column order. The same priorities apply to exact counts.
-3. **Estimate the odds for that target.** `estimateShot` makes 1,024 attempts to build a complete layout. Each attempt covers unresolved hits first, then places the remaining subs from longest to shortest. It discards incomplete layouts. For each completed attempt, the weight w is the product of the numbers of choices available at each step. For a hit or a sink, divide the sum of weights for attempts with that outcome by the total weight of all completed attempts. A fixed seed makes the estimate repeatable for the same board and app version.
-4. **Check the sample.** The effective sample size, (Σw)² / Σ(w²), falls when a few attempts carry most of the weight. If no attempt succeeds or the effective sample size is below 32, the app omits both percentages.
+1. **Default openings.** Before publication, we count complete fleets by scanning cells in row order. Each state records the remaining fleet and the cells that earlier placements rule out. Each step skips a cell or starts a sub there. For each placement, multiplying the number of paths to that step by the number of valid completions gives its coverage count. The app looks up the resulting counts by board size and fleet.
+2. **After a shot.** Small boards still use enumeration. On a 7×7 board or with at most three subs remaining, the app tries to count all completions within 45,000 placement checks. If it reaches the limit, it discards partial counts and switches to sampling.
+3. **Sampling complete layouts.** The app tries 2,048 draws. It covers unresolved hits first, then places the remaining subs in descending length order. It discards incomplete attempts and weights each completed layout by the product of the numbers of choices at each step. Each layout contributes to the hit and immediate sink estimates for all unknown cells. A fixed seed makes the result repeatable.
+4. **Choosing a cell.** The app normally compares hit probability first, then immediate sink probability. With one standard bomb left, it reverses those priorities. Remaining ties go to the first cell in row order. If no attempt succeeds or the effective sample size (Σw)² / Σ(w²) is below 32, the app uses individual placements to suggest a cell and hides the percentages.
 
-Try a fresh zone 13 board with the default fleet and 12 standard bombs. This version suggests E5 and estimates a 15.9% chance of hitting a sub there. The app chooses E5 **before** sampling. The estimate describes that cell alone and cannot establish whether another cell has a higher hit probability.
+On the default zone 5 opening, 129,962 of 400,880 legal layouts cover A4, for a **32.4%** hit probability. In zone 13, the app suggests A5 with a **19.1%** hit probability. These probabilities apply to a single shot under the model. The actual distribution in the game is unknown.
 
 ## Evidence and limits
 

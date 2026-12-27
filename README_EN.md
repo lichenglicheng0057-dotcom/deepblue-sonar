@@ -2,9 +2,9 @@
 
 # DeepBlue Sonar | Boom Beach Sonar Ops · Advanced Probability & Strategy
 
-**[Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[简体中文](README.md)　·　[Offline download](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases)　·　[Worked example in Chinese](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[The math](mathematics/README_EN.md)　·　[Feedback and contributions](CONTRIBUTING.md)
+**[Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**　·　[简体中文](README.md)　·　[Offline download](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/releases/download/v0.1.0-beta.3/DeepBlue-Sonar-v0.1.0-beta.3.html)　·　[Worked example in Chinese](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/guide.html)　·　[The math](mathematics/README_EN.md)　·　[Feedback and contributions](CONTRIBUTING.md)
 
-**v0.1.0-beta.2**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
+**v0.1.0-beta.3**　Free for noncommercial use · 10 languages · Mobile and desktop · No login
 
 Even a miss tells you where a submarine cannot be. Enter the results you see in Boom Beach Sonar Ops, and DeepBlue Sonar will suggest where to drop your next standard bomb. You’ll see two percentages for that cell, one for **hitting a sub** and one for **sinking it with this shot**. A sink also counts as a hit, so don’t add the two.
 
@@ -24,7 +24,7 @@ This unofficial fan tool is not endorsed by Supercell. See the [Supercell Fan Co
 When you clear a zone, the app moves to the next one and carries over both bomb counts. On a 10×10 board, tap **Zoom** and drag to see other cells.
 
 <table>
-<tr><td width="33%" align="center"><img src="assets/screenshots/en-center.png" alt="B2 after two misses" width="300"><br><b>B2 after two misses</b></td><td width="33%" align="center"><img src="assets/screenshots/en-hit.png" alt="A3 after a hit at A2" width="300"><br><b>A3 after a hit at A2</b></td><td width="33%" align="center"><img src="assets/screenshots/en-large.png" alt="An estimate on a 10×10 board" width="300"><br><b>An estimate on a 10×10 board</b></td></tr>
+<tr><td width="33%" align="center"><img src="assets/screenshots/en-center.png" alt="B2 after two misses" width="300"><br><b>B2 after two misses</b></td><td width="33%" align="center"><img src="assets/screenshots/en-hit.png" alt="A3 after a hit at A2" width="300"><br><b>A3 after a hit at A2</b></td><td width="33%" align="center"><img src="assets/screenshots/en-large.png" alt="Opening shot on a 10×10 board" width="300"><br><b>Opening shot on a 10×10 board</b></td></tr>
 </table>
 
 ## Why does B2 show a 100% hit chance and a 0% sink chance?
@@ -43,8 +43,8 @@ The only sub is three cells long. Under the model’s rules, it must now occupy 
 
 ## How to read the numbers
 
-- **Exact model.** For the default fleets in zones 1–4, the app counts all layouts consistent with your entries. It assumes each legal layout is equally likely, subs stay in place and each sub runs straight along a row or column. Subs cannot touch, even at a corner. The game’s actual layout distribution is unknown.
-- **Estimate.** On larger boards or with more complex custom fleets, the app first ranks cells using possible positions of individual subs. It then estimates the odds for the suggested cell from a weighted sample of complete layouts. If the effective sample size is too small, it leaves the percentages out.
+- **Exact model.** The app counts all legal layouts for default openings and for all positions with the default fleets in zones 1–4. It assumes each legal layout is equally likely, subs stay in place and each sub runs straight along a row or column. Subs cannot touch, even at a corner. The game’s actual layout distribution is unknown.
+- **Estimate.** When exact counting is impractical, the app compares cells using a weighted sample of complete layouts consistent with your entries. If the effective sample size is too small, it leaves the percentages out.
 - **Presets.** Zones 1–13 reflect observations from one event. Zones 14–50 use the zone 13 preset. Check the fleet against your game and adjust it if needed.
 
 The app records red bomb results without modeling scatter or guaranteed hits. Its calculations cover the next standard shot. They cannot guarantee a hit, a reward or the best strategy for an entire run.

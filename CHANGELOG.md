@@ -1,5 +1,15 @@
 # 更新记录 · Changelog
 
+## v0.1.0-beta.3 · 2026-12-27 · 普通弹选点 / Standard bomb targeting
+
+- 默认开局按完整舰队的合法布局精确计数。以第 5 号海域为例，首发推荐从 D4 改为 A4。按模型计算，两格的命中率分别为 20.37% 和 32.42%。
+- 记录投弹结果或调整艇数后，程序根据当前盘面重新推荐一格。组合过多时按完整布局加权抽样，样本不足时隐藏百分比。只剩一枚普通弹时优先考虑当发击沉。
+- 红弹用于批量记录结果。第 14–50 号海域使用第 13 号预设。沿用格式 2 存档。更换离线文件前，请先在旧版「存档管理」中导出 JSON，必要时在新版导入。
+
+- Default openings now use exact counts of legal fleet layouts. In zone 5, the first recommendation moves from D4 to A4. The model gives these cells hit probabilities of 20.37% and 32.42%, respectively.
+- The app recalculates a single recommendation after each result or fleet change. For large sets of possible layouts, it uses weighted samples of complete fleets and hides percentages when the sample is too small. With one standard bomb left, it prioritizes the chance of sinking a submarine on that shot.
+- Red bombs support batch entry of results. Zones 14–50 use the zone 13 preset. Format 2 saves are supported. Before switching offline files, export a JSON backup under **Manage saves** and import it into the new file if needed.
+
 ## v0.1.0-beta.2 · 2026-12-27 · 页头署名 / Author credit
 
 - 网页版和离线版都在「深蓝推演」标题下显示「© 郝东春」。联网时点击署名，可在新标签页打开[作者的 GitHub 主页](https://github.com/lichenglicheng0057-dotcom)。使用说明底部保留项目链接、版本号和反馈邮箱。
