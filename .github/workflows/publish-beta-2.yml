@@ -1,0 +1,42 @@
+name: Publish DeepBlue Sonar v0.1.0-beta.2
+on:
+  push:
+    branches: [release/v0.1.0-beta.2]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'lichenglicheng0057-dotcom/deepblue-sonar' && github.ref == 'refs/heads/release/v0.1.0-beta.2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: lichenglicheng0057-dotcom/deepblue-sonar
+      RELEASE_COMMIT: 13493cad386db2726dec2078d09aed8f9468a384
+      RELEASE_TAG: v0.1.0-beta.2
+      ASSET: DeepBlue-Sonar-v0.1.0-beta.2.html
+    steps:
+      - name: Verify the published HTML and create the prerelease
+        shell: bash
+        run: |
+          gh api "repos/$GH_REPO/contents/docs/index.html?ref=$RELEASE_COMMIT" \
+            -H 'Accept: application/vnd.github.raw+json' > "$ASSET"
+          echo "a986b0b2cc9c6580a21a49677c135280226ba090286d2c26da256159cfe986cb  $ASSET" | sha256sum --check -
+          cat > notes.md <<'END_NOTES'
+          **[立即在线使用 · Open DeepBlue Sonar](https://lichenglicheng0057-dotcom.github.io/deepblue-sonar/)**
+          
+          网页版和离线版都在标题下显示「© 郝东春」。联网时点击署名，可在新标签页打开[作者的 GitHub 主页](https://github.com/lichenglicheng0057-dotcom)。
+          
+          下载下方的 `DeepBlue-Sonar-v0.1.0-beta.2.html`，用浏览器打开即可离线推演。升级前请在旧版「存档管理」里导出 JSON。若新文件未显示旧进度，导入备份并核对预览。
+          
+          The web app and offline file now show “© 郝东春” below the title. Tap the name while online to open the author’s GitHub profile. Download the standalone HTML below and open it in a browser. Before switching files, export a JSON backup from **Manage saves**. Import it if your progress is missing.
+          
+          [更新记录 · Changelog](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/v0.1.0-beta.2/CHANGELOG.md) · [反馈 · Issues](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/issues) · [贡献者 · Credits](https://github.com/lichenglicheng0057-dotcom/deepblue-sonar/blob/v0.1.0-beta.2/CONTRIBUTORS.md)
+          
+          非官方玩家工具，未获 Supercell 认可。Unofficial fan tool. Not endorsed by Supercell.
+          
+          SHA-256 `a986b0b2cc9c6580a21a49677c135280226ba090286d2c26da256159cfe986cb`
+          END_NOTES
+          gh release create "$RELEASE_TAG" "$ASSET" \
+            --repo "$GH_REPO" --target "$RELEASE_COMMIT" --prerelease \
+            --title '深蓝推演 v0.1.0-beta.2 · 海岛奇兵声呐行动' --notes-file notes.md
